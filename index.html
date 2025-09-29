@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Responsive Article Card</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --very-dark-grayish-blue: hsl(217, 19%, 35%);
+      --desaturated-dark-blue: hsl(214, 17%, 51%);
+      --grayish-blue:          hsl(212, 23%, 69%);
+      --light-grayish-blue:    hsl(210, 46%, 95%);
+      --white: #fff;
+
+      --radius-xl: 20px;
+      --radius-2xl: 24px;
+      --shadow-lg: 0 18px 35px rgba(19,36,66,.16);
+
+      --fz-body: 17px;
+      --fz-title-mobile: 22px;
+      --fz-title-tablet: 26px;
+      --fz-title-desktop: 25px;
+
+      --card-max-w-desktop: 800px;
+      --card-max-w-tablet: 768px;
+      --card-max-w-mobile: 375px;
+    }
+
+    html, body { height: 100%; background: var(--light-grayish-blue); }
+    body {
+      margin: 0;
+      font-family: "Manrope","Montserrat","Outfit",system-ui,sans-serif;
+      color: var(--very-dark-grayish-blue);
+      display: grid; place-items: center;
+      padding: 24px;
+    }
+
+    .card{
+      background: var(--white);
+      width: min(var(--card-max-w-mobile),100%);
+      border-radius: var(--radius-2xl);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      display: grid; grid-template-columns: 1fr;
+      transition: transform .2s ease, box-shadow .2s ease;
+      position: relative;
+    }
+
+    .card__media{
+      position: relative;
+      width: 100%; height: 100%;
+      overflow: hidden; background: #e8eef7;
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+    }
+
+    .card__content{ padding: 22px 22px 18px; }
+    .card__title{
+      font-size: var(--fz-title-mobile); line-height: 1.25;
+      margin: 4px 0 12px; font-weight: 700; letter-spacing: .2px;
+    }
+    .card__excerpt{
+      padding-top: 25px; font-size: var(--fz-body); line-height: 1.6;
+      color: var(--desaturated-dark-blue); margin: 0 0 18px;
+    }
+
+    .card__meta{
+      display: grid; grid-template-columns: auto 1fr auto;
+      align-items: center; gap: 12px;
+    }
+    .avatar{ width: 40px; height: 40px; border-radius: 50%; display: inline-block; }
+    .byline{ display: grid; gap: 4px; }
+    .name{ font-weight: 700; font-size: 14px; color: var(--very-dark-grayish-blue); text-decoration: none; }
+    time{ font-size: 12px; color: var(--grayish-blue); }
+
+    .share{
+      appearance: none; border: 0; background: var(--light-grayish-blue);
+      width: 42px; height: 42px; border-radius: 50%;
+      display: inline-grid; place-items: center; cursor: pointer;
+      transition: background .15s ease, transform .08s ease;
+    }
+    .share:hover{ background: hsl(210,46%,91%); }
+    .share:active{ transform: scale(.96); }
+    .share svg{ width: 22px; height: 22px; fill: var(--desaturated-dark-blue); }
+
+    .share-wrapper{ position: relative; }
+    .share-popover{
+      position: absolute; bottom: 60px; right: 0;
+      background: var(--very-dark-grayish-blue); color: var(--grayish-blue);
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 18px; border-radius: 12px; box-shadow: var(--shadow-lg);
+      visibility: hidden; opacity: 0; transform: translateY(10px);
+      transition: all .2s ease; z-index: 2;
+    }
+    .share-popover .label{ font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--grayish-blue); }
+    .share-popover a img{ width: 18px; height: 18px; filter: invert(100%); }
+    .share-popover .arrow{
+      position: absolute; bottom: -6px; right: 22px; width: 0; height: 0;
+      border-left: 7px solid transparent; border-right: 7px solid transparent;
+      border-top: 7px solid var(--very-dark-grayish-blue);
+    }
+    .share-wrapper.active .share-popover{ visibility: visible; opacity: 1; transform: translateY(0); }
+
+    @media (min-width: 768px){
+      body{ padding: 48px; }
+      .card{ width: min(var(--card-max-w-tablet),100%); grid-template-columns: 48% 52%; }
+      .card__content{ padding: 28px; }
+      .card__title{ font-size: var(--fz-title-tablet); margin-top: 6px; }
+      .card__excerpt{ font-size: 14px; margin-bottom: 22px; }
+    }
+
+    @media (min-width: 1024px){
+      .card{ width: min(var(--card-max-w-desktop),92vw); grid-template-columns: 46% 54%; }
+      .card__content{ padding: 36px; }
+      .card__title{ font-size: var(--fz-title-desktop); }
+      .avatar{ width: 44px; height: 44px; }
+      .share{ width: 46px; height: 46px; }
+    }
+
+    @media (max-width: 767px){
+      .share-wrapper{ position: static; }
+
+      .share-popover{
+        position: absolute; left: 0; right: 0; bottom: 0;
+        border-radius: 0 0 var(--radius-2xl) var(--radius-2xl);
+        padding: 14px 18px; gap: 16px; justify-content: flex-start;
+        transform: translateY(100%);
+        visibility: hidden; opacity: 0;
+        transition: transform .25s ease, opacity .2s ease, visibility 0s .25s;
+      }
+      .share-popover .label{ font-size: 12px; letter-spacing: 4px; color: var(--light-grayish-blue); opacity: .9; }
+      .share-popover a img{ width: 20px; height: 20px; }
+      .share-popover .arrow{ display: none; }
+
+      .share-wrapper.active .share-popover{
+        transform: translateY(0);
+        opacity: 1; visibility: visible;
+        transition: transform .25s ease, opacity .2s ease;
+      }
+
+      .share-wrapper.active .share{
+        background: var(--very-dark-grayish-blue);
+        color: var(--light-grayish-blue);
+      }
+    }
+
+    .stage{ width: 100%; display: grid; place-items: center; min-height: min(86vh, 900px); padding: 12px; }
+  </style>
+</head>
+<body>
+  <main class="stage" aria-label="Responsive article card demo">
+    <article class="card">
+      <img class="card__media" src="./assets/images/blog_image.png" alt="Alphabet Ads visual with a Waymo car at night" />
+
+      <div class="card__content">
+        <header>
+          <h1 class="card__title">Waymo Is A Trillion-Dollar Opportunity. Google Just Needs To Seize It</h1>
+        </header>
+
+        <p class="card__excerpt" style='font-weight: 500;'>
+          The self-driving tech unit is expanding but if Alphabet pushed harder,
+          Waymo could dominate a new market with the potential to generate more
+          revenue than its ad business.
+        </p>
+
+        <footer class="card__meta">
+          <img class="avatar" src="./assets/images/avatar_male.png" alt="Author avatar" />
+          <div class="byline">
+            <a class="name" href="#" rel="author">Stepanenko Daniil</a>
+            <time datetime="2026-09-01">01 Sept 2026</time>
+          </div>
+
+          <div class="share-wrapper">
+            <button class="share" aria-label="Share this article" title="Share">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                   fill="currentColor" class="bi bi-reply-fill"
+                   viewBox="0 0 16 16" style="transform: scaleX(-1);">
+                <path d="M5.921 11.9 1.353 8.62a.72.72 0 0 1 0-1.238L5.921 4.1A.716.716 0 0 1 7 4.719V6c1.5 0 6 0 7 8-2.5-4.5-7-4-7-4v1.281c0 .56-.606.898-1.079.62z"/>
+              </svg>
+            </button>
+
+            <div class="share-popover" role="dialog" aria-hidden="true">
+              <span class="label">SHARE</span>
+              <a href="#" aria-label="Share on Facebook"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg" alt=""></a>
+              <a href="#" aria-label="Share on Twitter"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/twitter.svg" alt=""></a>
+              <a href="#" aria-label="Share on Pinterest"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/pinterest.svg" alt=""></a>
+              <div class="arrow"></div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </article>
+  </main>
+
+<script>
+  document.querySelectorAll('.share').forEach(btn => {
+    btn.addEventListener('click', e => {
+      const wrapper = e.currentTarget.closest('.share-wrapper');
+      wrapper.classList.toggle('active');
+    });
+  });
+
+  const mql = window.matchMedia('(max-width: 767px)');
+
+  document.querySelectorAll('.share-popover').forEach(pop => {
+    const closeOnTap = (e) => {
+      if (mql.matches) {
+        e.preventDefault();
+        e.stopPropagation();
+        pop.closest('.share-wrapper')?.classList.remove('active');
+      }
+    };
+    pop.addEventListener('click', closeOnTap, true);
+    pop.addEventListener('touchstart', closeOnTap, { passive: false, capture: true });
+  });
+
+</script>
+</body>
+</html>
